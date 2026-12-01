@@ -1,0 +1,10 @@
+name: issue trigger workflow
+on:
+  issues:
+    types: [opened]
+jobs:
+  issue_trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: output issue details
+        run: echo "Issue ${{toJSON(github.event.issue)}}"
